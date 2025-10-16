@@ -1,0 +1,1125 @@
+*{
+    color: white;
+    margin: 0px;
+    padding: 0px;
+    box-sizing: border-box;
+}
+body{
+    font-family: Arial, Helvetica, sans-serif;
+    overflow-x: hidden;
+}
+li{
+    list-style: none;
+}
+a{
+    text-decoration: none;
+}
+::-webkit-scrollbar {
+    width: 10px;
+}
+/* scorlbar start */
+::-webkit-scrollbar-track {
+    background: #333;
+}
+::-webkit-scrollbar-thumb {
+    background: linear-gradient( #30cfe7,#c8379b);
+    border-radius: 20px;
+}
+/* scorlbar end */
+:root{
+    --main-gradiant:radial-gradient(circle at 15% 85%, rgba(75, 0, 130, 0.7) 0%, transparent 50%), radial-gradient(circle at 85% 15%, rgba(139, 37, 99, 0.8) 0%, transparent 50%), radial-gradient(circle at 45% 60%, rgba(128, 0, 128, 0.6) 0%, transparent 50%), radial-gradient(circle at 70% 40%, rgba(34, 139, 34, 0.4) 0%, transparent 50%), linear-gradient(135deg, #0a0a0a 0%, #2d1b3d 50%, #000000 100%);
+    --btn-bg:rgb(250, 108, 185);
+    --BG-color2:rgba(245, 245, 245, 0.1);
+}
+/* A-BG start */
+.A-BG{
+    width: 100%;
+    height:150vh;
+    background-image: var(--main-gradiant);
+    position: fixed;
+    bottom: 0;
+    left:0;    
+    z-index: -1;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-evenly;
+}
+.A-BG div:nth-of-type(1){
+    height: 80px ;
+    width : 80px ;
+    border:1px solid rgba(255, 255, 255, 0.3);
+    animation: BG-A 8s infinite linear;
+}
+.A-BG div:nth-of-type(2){
+    height: 100px ;
+    width : 100px ;
+    border:1px solid rgba(255, 255, 255, 0.3);
+    animation: BG-A 7s infinite linear;
+}
+.A-BG div:nth-of-type(3){
+    height: 100px ;
+    width : 100px ;
+    border:1px solid rgba(255, 255, 255, 0.3);
+    clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+    background-image: linear-gradient(45deg, rgba(255, 105, 180, 0.1), transparent);
+    animation: BG-A 10s infinite linear;
+}
+.A-BG div:nth-last-of-type(1){
+    height: 100px ;
+    width : 100px ;
+    border:1px solid rgba(255, 255, 255, 0.3);
+    clip-path: circle(50% at 50% 50%);
+    border-radius: 50%;
+    animation: BG-A 9s infinite linear;
+}
+@keyframes BG-A {
+    0%{
+        opacity: 0;
+        transform: translateY(0) rotate(0) ;
+    }
+    100%{
+        transform: translateY(-100vh)
+        rotate(360deg);
+        opacity: 1;
+    }
+}
+/* A-BG end */
+/* nav start */
+header{
+    width: 100%;
+    display: flex;
+    justify-content: space-around;
+    align-items:center;
+    position: sticky;
+    top: 5px;
+    padding: 20px;
+    z-index: 2;
+}
+header nav{
+    margin: auto;
+    display:flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 95%;
+    background-color: rgba(255, 255, 255, 0.1);
+    border-radius: 20px; 
+    height: 81px;
+    backdrop-filter: blur(5px);
+    box-shadow: rgba(245, 245, 245, 0.3) 0px 0px 5px 0px;
+    padding: 20px 30px;
+}
+header nav .title{
+    display: flex;
+    align-items: center;
+    transition: .5s;
+}
+header nav .title:hover{
+    transform: scale(1.1);
+}
+header nav .title svg{
+    height: 40px;
+    width: 40px;
+}
+header nav .title span ,
+header nav .mobile-menu .mobile-list p{
+    font-size: 26px;
+    text-transform: uppercase;
+    background-image:radial-gradient(rgba(139, 37, 99, 0.8), rgba(255, 255, 255, 0.5));
+    background-clip:text;
+    color: transparent;
+    font-weight: 600;
+    text-shadow: 0 0 15px #e0a3ff;
+    animation: text-A 2s infinite linear;
+}
+header nav ul{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+header nav ul li{
+    display: inline-block;
+    
+}
+header nav ul li a{
+    text-transform: capitalize;
+    font-size: 18px;
+    padding: 10px 15px;
+    position: relative;
+}
+header nav ul li a::after{
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 0;
+    transform: translateY(-50%);
+    width: 100%;
+    height:0;
+    background: linear-gradient(45deg, #fa6cb9, #ac7ee4);
+    animation: nav-h 1s linear infinite;
+    z-index: -1;
+    overflow: hidden;
+    border-radius: 10px;
+    transition: .5s;
+    background-size: 100%;
+    box-shadow: rgba(245, 245, 245, 0.3) 0px 0px 5px 0px;
+}
+header nav ul li a:hover::after{
+    height: 100%;
+}
+@keyframes nav-h {
+    0%, 100% {
+    background-position: 100%;
+    background-size: 100%;
+}
+50% {
+    background-size: 300%;
+    background-position: 0%;
+}
+}    
+@keyframes text-A{
+    0%{
+        
+    }
+    50%{
+        text-shadow: 0 0 30px #e0a3ff;
+    }
+    100%{
+        text-shadow: 0 0 15px #e0a3ff;
+    }
+    
+}
+/* nav end */
+/* neural start */
+section{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    position: relative;
+    padding: 80px 0;
+}
+.headding{
+    padding-top: 82px;;
+}
+section> span{
+    font-size: 14px;
+    padding: 0px 2px;
+    letter-spacing: 5px;
+    color: rgba(245, 245, 245, 0.3);
+    text-transform: uppercase;
+    position: relative;
+    text-align: center;
+}
+section> span::after {
+    content: '';
+    width: 10%;
+    height: 1px;
+    background-color: var(--BG-color2);
+    position: absolute;
+    left: 100%;
+    top: 50%;
+    transform: translateY(-50%);
+    animation:lines 3s linear infinite ;
+}
+section> span::before {
+    content: '';
+    width: 10%;
+    height: 1px;
+    background-color: var(--BG-color2);
+    position: absolute;
+    right: 101%;
+    top: 50%;
+    transform: translateY(-50%);
+    animation:lines 3s linear infinite ;
+}
+@keyframes lines {
+    0%,100%{
+        transform: scaleX(0);
+    }
+    50%{
+        transform: scaleX(1);
+    }
+}
+section> h2{
+    font-size: 80px;
+    color: transparent;
+    animation: text-A 2s infinite linear;
+    background-image: linear-gradient(180deg, #30cfe7, #c8379b);
+    background-clip: text;
+    text-shadow: 0 0 15px #e0a3ff;
+}
+.headding::after ,
+section::before{
+    content: "";
+    position: absolute;
+    top: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80%;
+    height:1px;
+    background-color: var(--BG-color2);
+    animation: bar 2s linear infinite alternate;
+}
+section::before{
+    top: unset;
+    bottom: -12px;
+}
+@keyframes bar {
+ 100%{
+        width: 50%;
+    }
+}
+.headding {
+    gap: 20px;
+}
+.headding p{
+    width: 50%;
+    font-size: 17px;
+    color: rgba(245, 245, 245, 0.3);
+    padding: 0px 35px;
+    text-align: center;
+    line-height: 30px;
+}
+.headding .cards{
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    margin-top: 20px;
+}
+.headding .cards div{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background-color: rgba(172, 126, 228, 0.43);
+    gap: 10px;
+    padding: 30px 10px;
+    border-radius: 15px;
+    width: 135px;
+    box-shadow: 0px 0px 5px whitesmoke;
+    transition: .5s;
+}
+.headding .cards div:hover{
+    transform: translateY(-15px);
+    box-shadow: 0 0 25px whitesmoke;
+}
+.headding .cards div span:nth-of-type(1){
+    font-size: 30px;
+    font-weight: 700;
+    text-shadow: rgb(245, 245, 245) 0px 0px 10px;
+
+}
+.headding .cards div span:nth-of-type(2){
+    width: 81px;
+    height: 60px;
+    text-align: center;
+    line-height: 30px;
+    text-shadow: rgb(245, 245, 245) 0px 0px 10px;
+}
+.headding .buttons{
+    display: flex;
+    gap: 20px;
+    align-items: center;
+    margin-top:30px ;
+}
+.headding .buttons button{
+    color: rgba(245, 245, 245, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 15px 23px;
+    border-radius: 30px;
+    border: 2px solid white;
+    font-size: 20px;
+    box-shadow: 0 0 10px rgba(245, 245, 245, 0.3);
+    cursor: pointer;
+    text-transform: uppercase;
+    position: relative;
+    overflow: hidden;
+    background: transparent;
+    transition: .5s;
+
+}
+.headding .buttons button::after{
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 0;
+    transform: translatey(-50%);
+    width: 100%;
+    height: 120%;
+    background:var(--btn-bg);
+    z-index: -1;
+    transition: 0.3s;
+    background-clip: padding-box;
+}
+.headding .buttons button:hover{
+    border: 2px solid var(--btn-bg);
+    transform: translateY(-10px);
+    color: var(--btn-bg);
+    background:#0000002f;
+    box-shadow: 0 0 20px #f679c85e;
+}
+.headding .buttons button:hover::after{
+    height: 0;
+}
+.headding hr:nth-of-type(2){
+    border: .5px solid var(--BG-color2);
+    width:50% ;
+    animation: hr 3.5s infinite ease;
+    margin-top: 60px;
+    animation-delay: .2s;
+}
+/* neural end */
+/* QUANTUM start */
+.quantum{
+    gap: 0px;
+}
+.quantum> h2 ,.matrix> h2, .evolution> h2 {
+    font-size: 60px;
+    position: relative;
+}
+.quantum> h2::after,.matrix> h2::after ,.evolution> h2::after{
+    content: "";
+    position: absolute;
+    top: 60%;
+    left: 50%;
+    transform: translateX(-50%);
+    background:linear-gradient(180deg, #30cfe7, #c8379b);
+    padding: 30px;
+    width: 20%;
+    z-index: 1;
+    clip-path: polygon(0 70%, 100% 70%, 80% 100%, 20% 100%);
+}
+.quantum .cards{
+    display: flex;
+    align-items: center;
+    width: 95%;
+    margin-top:60px;
+    padding: 0px 80px;
+    gap: 25px;
+}
+.quantum .cards .card{
+    display: flex;
+    flex-direction: column;
+    border-radius: 5px;
+    padding: 10px;
+    background: var(--BG-color2);
+    position: relative;
+    height: 500px;
+    clip-path: polygon(100% 0, 100% 80%, 80% 100%, 0 100%, 0 0);
+    transition: .5s;
+}
+.quantum .cards .card:hover{
+    transform:translatey(-15px);
+}
+.quantum .cards .card .icon{
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    font-size: 50px;
+    background: linear-gradient(45deg, #ff0080, #8000ff);
+    background-clip: text;
+    color: transparent;
+    z-index: 2;
+}
+.quantum .cards .card .card-image{
+    border-radius: 5px;
+    overflow: hidden;
+    box-shadow: 0 0 10px rgba(245, 245, 245, 0.3);
+    height: 220px;
+}
+.quantum .cards .card img{
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: blur(10px);
+    transition: .5s;
+    cursor: zoom-in;
+}
+.quantum .cards .card img:hover{
+    filter: blur(0);
+    transform: scale(1.2);
+}
+
+.quantum .cards .card .card-body{
+    margin: 30px 0;
+}
+.quantum .cards .card .card-body b{
+    font-size: 24px;
+    margin: 10px 0px;
+    display: inline-block;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    text-shadow: 0 0 10px rgba(245, 245, 245, 0.7);
+}
+.quantum .cards .card .card-body p{
+    font-size: 16px;
+    width: 80%;
+    height: 80px;
+    text-shadow: 0 0 10px rgba(245, 245, 245, 0.7);
+    line-height: 20px;
+}
+
+.quantum .cards .card .card-btn{
+    width: 86%;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+}
+.quantum .cards .card .card-btn button{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 10px 20px;
+    width: 60%;
+    background: transparent;
+    color: white;
+    border: 2px solid #f679c87a;
+    border-left: none;
+    border-right: none;
+    transform: skew(-35deg);
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    transition: 0.3s;
+}
+.quantum .cards .card .card-btn button:hover{
+    transform:skew(-35deg) translateY(-10px);
+    border: 2px solid #f679c87a;
+}
+.quantum .cards .card .card-btn button::after{
+    content: "";
+    position: absolute;
+    top: 50%;
+    right: 50%;
+    width: 0;
+    height: 100%;
+    background: #f679c9;
+    transform: translateY(-50%) translateX(50%);
+    z-index: -1;
+    transition-delay: .3s ;
+    transition-duration:.5s ;
+}
+.quantum .cards .card .card-btn button:hover::after{
+    width: 100%;
+}
+
+.quantum .cards .card .card-btn button span{
+    transform: skew(35deg);
+    font-size: 16px;
+    
+}
+/* QUANTUM END */
+/* CONNECTION start */
+.connection{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 80px 0;
+    position: relative;
+}
+.connection .connection-contaner {
+    display: flex;
+    align-items: center;
+    gap:50px;
+    margin: auto;
+    flex-direction: row;
+    width: 80%;
+}
+    
+.connection .connection-contaner .info{
+    background: rgba(224, 163, 255, 0.08);
+    border-radius: 20px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+    width:50% ;
+}
+.connection .connection-contaner .info h2{
+    font-size: 50px;
+    text-shadow: 0 0 15px #e0a3ff;
+    background: linear-gradient(180deg, #30cfe7, #c8379b);
+    background-size: 200%;
+    background-clip: text;
+    text-transform: uppercase;
+    color:transparent ;
+    animation: text-A 2s infinite linear;
+}
+.connection .connection-contaner .info p{
+    color: whitesmoke;
+    width: 80%;
+    line-height: 25px;
+    text-shadow: 0 0 5px white;
+    font-size: 20px;
+
+}
+.connection .connection-contaner .info .links{
+    display: flex;
+    align-items: center;
+    margin-top: 15px;
+    gap: 15px;
+}
+.connection .connection-contaner .info .links div ,header nav .mobile-menu .mobile-list .icons div{
+    display: flex;
+    align-items: center;
+    width: 50px;
+    border-radius: 10px; 
+    font-size: 26px;
+    background: rgba(245, 245, 245, 0.4);
+    padding: 10px;
+    box-shadow: 0 0 5px whitesmoke;
+    color: whitesmoke;
+    text-shadow: 0 0 5px rgba(245, 245, 245, 0.7);
+    transition: 0.3s;
+    cursor: pointer;
+}
+.connection .connection-contaner .info .links div:hover ,header nav .mobile-menu .mobile-list .icons div:hover{
+    transform: translateY(-10px);
+    box-shadow: 0 0 10px whitesmoke;
+}
+.connection .connection-contaner form{
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    padding: 20px;
+    background: rgba(224, 163, 255, 0.08);
+    border-radius: 20px;
+    width:50%;
+}
+.connection .connection-contaner form input
+ ,.connection .connection-contaner form textarea{
+    background-color: rgba(255, 255, 255, 0.3);
+    font-size: 18px;
+    padding: 15px;
+    border: none;
+    border-radius: 10px;
+}
+.connection .connection-contaner form input::placeholder,
+.connection .connection-contaner form textarea::placeholder{
+    color: rgba(255, 255, 255, 0.5) ;
+}
+.connection .connection-contaner form textarea{
+    height: 150px;
+    font-size: 18px;
+}
+.connection .connection-contaner form button{
+    display: block;
+    padding: 15px;
+    border-radius: 10px;
+    background: linear-gradient(45deg, #30cfe7, #c8379b);
+    font-size: 20px;
+    color: whitesmoke;
+    border: none;
+    text-transform: uppercase;
+    transition: 0.4s;
+    cursor: pointer;
+}
+.connection .connection-contaner form button:hover{
+        transform: translateY(-8px);
+    box-shadow: 0 0 10px #30cfe7,
+    0 0 15px #c8379b;
+    text-shadow: 0 0 5px whitesmoke;
+}
+/* CONNECTION end */
+/* MATRIX start */
+.matrix .matrix-container{
+    display: flex;
+    align-items: center;
+    padding: 0px 80px;
+    margin-top:100px ;
+
+}
+.matrix .matrix-container .C-images{
+    width:50%;
+    height: 370px;
+    background: center no-repeat;
+    animation: swpaer-a 10s steps(1) infinite;
+    border-radius: 15px;
+    box-shadow: 0 0 15px rgba(245, 245, 245, 0.7);
+}
+@keyframes swpaer-a {
+    20%{
+        background-image:linear-gradient(45deg,#00000070,#33333370,#55555570,#88888870) , url(images/Crystal-Storage.jpg);
+        background-size: cover;
+    }
+    40%{
+        background-image:linear-gradient(45deg,#00000070,#33333370,#55555570,#88888870) , url(images/Neural-Targeting.jpg);
+        background-size: cover;
+    }
+    60%{
+        background-image:linear-gradient(45deg,#00000070,#33333370,#55555570,#88888870) , url(images/holograph-UI.jpg);
+        background-size: cover;
+    }
+    80%{
+        background-image:linear-gradient(45deg,#00000070,#33333370,#55555570,#88888870) , url(images/Quantum-Security2.webp);
+        background-size: cover;
+    }
+    0%,100%{
+        background-image:linear-gradient(45deg,#00000070,#33333370,#55555570,#88888870) , url(images/Warp-Navigation.jpg);
+        background-size: cover;
+    }
+}
+.matrix .matrix-container .hovers{
+    width: 50%;
+    padding: 0px 80px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+
+}
+.matrix .matrix-container .hovers .hover{
+    background: rgb(29, 28, 28);
+    border-radius: 15px;
+    font-size: 18px;
+    box-shadow: 0 0 5px rgba(245, 245, 245, 0.7);
+    background: rgba(0, 0, 0, 0.2);
+    backdrop-filter: blur(10px);
+}
+.matrix .matrix-container .hovers .hover:hover{
+    box-shadow: 0 0 10px rgba(245, 245, 245, 1);
+    text-shadow: 0 0 20px rgba(245, 245, 245, 1);
+}
+.matrix .matrix-container .hovers .hover .hover-title{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding:20px;
+    text-shadow: 0 0 15px rgba(245, 245, 245, 0.7);
+    backdrop-filter: blur(10px);
+}
+.matrix .matrix-container .hovers .hover .hover-body{
+    padding: 0px;
+    text-shadow: 0 0 15px rgba(245, 245, 245, 0.7);
+    height: 0;
+    overflow: hidden;
+    transition: .5s;
+}
+.matrix .matrix-container .hovers .hover:hover .hover-body{
+    height: 170px;
+    background: rgba(0, 0, 0, 0.2);
+}
+.matrix .matrix-container .hovers .hover .hover-body p{
+    padding: 20px;
+}
+/* MATRIX end */
+/* EVOLUTION start */
+.evolution{
+    margin: 0px;
+}
+.evolution .evo-contanar{
+    position: relative;
+    margin-top: 80px;
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+    align-items: start;
+    width: 80%;
+}
+.evolution .evo-contanar::before{
+    content: "";
+    position: absolute;
+    height: 100%;
+    width: 2px;
+    background-color: rgba(245, 245, 245, 0.7);
+    box-shadow: 0 0 5px whitesmoke;
+    left: 50%;
+
+}
+.evolution .evo-contanar .card {
+    width: 48%;
+    display: flex;
+    flex-direction:column;
+    gap: 25px;
+    padding: 20px;
+    background: rgba(224, 163, 255, 0.08);
+    border: 1px solid rgba(245, 245, 245, 0.4);
+    border-radius: 20px;
+    box-shadow: 0 0 5px rgba(245, 245, 245, 0.4);
+    transition: 0.3s;
+    cursor: pointer;
+}
+.evolution .evo-contanar .card::after{
+    position: absolute;
+    content: "";
+    border-radius: 50%;
+    background-color: white;
+    padding: 10px;
+    right: 49.15%;
+}
+.evolution .evo-contanar .card:hover{
+    box-shadow: 0 0 10px rgb(245, 245, 245);
+    border: 1px solid rgb(245, 245, 245);
+}
+.evolution .evo-contanar .card2{
+    align-self: flex-end;
+}
+.evolution .evo-contanar .card .date{
+    font-size: 30px;
+    color: rgba(245, 245, 245, 0.7);
+    font-weight: 600;
+}
+.evolution .evo-contanar .card .title{
+    font-size: 26px;
+    font-weight: 600;
+}
+.evolution .evo-contanar .card .disc{
+    width: 300px;
+    line-height: 30px;
+}
+/* EVOLUTION end */
+/* footer start */
+footer{
+    display: flex;
+    align-items: center;
+    gap:15px;
+    padding: 50px 0px;
+    margin:auto ;
+    margin-top:20px ;
+    flex-direction: column;
+    width:100%;
+    background: rgba(0, 0, 0, 0.5);
+}
+footer .footer-links{
+    display: flex;
+    gap:30px ;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+}
+footer .footer-links a{
+    color: whitesmoke;
+    transition: 0.3s;
+    position: relative;
+}
+footer .footer-links a:hover{
+    text-shadow: 0 0 5px whitesmoke;
+}
+footer .footer-links a::before{
+    content: "";
+    background: whitesmoke;
+    height: 1px;
+    width: 0px;
+    transition: 0.3s;
+    position: absolute;
+    bottom: 0;
+    left: 0;
+}
+footer .footer-links a:hover::before{
+    width: 100%;
+}
+footer .copy-right{
+    margin-top: 20px;
+    color: rgba(245, 245, 245, 0.5);
+}
+footer .div-info{
+    color: rgba(245, 245, 245, 0.5);
+}
+footer .div-info span{
+    position: relative;
+    background: linear-gradient(45deg, #46003f, #ac7ee4,#0a0a0a);
+    text-shadow: 0 0 4px whitesmoke;
+    animation: nav-h 3s linear infinite;
+    background-clip: text;
+    transition: .5s;
+}
+footer .div-info span:hover{
+    color: transparent;
+    animation: text-b 2s ease infinite;
+}
+@keyframes text-b{
+    50%{
+        text-shadow: 0 0 20px #7500af;
+    }
+    0%,100%{
+        text-shadow: 0 0 10px #1700af;
+    }
+}
+/* footer end */
+/* responsive start */
+
+/* mobile-menu start */
+header nav .mobile-menu{
+    display: none;
+    
+}
+header nav .mobile-menu> .mobile-icon{
+    font-size: 24px;
+    text-shadow: 0 0 5px whitesmoke;
+}
+header nav .mobile-menu:hover .mobile-list{
+    right: 0;
+
+}
+header nav .mobile-menu .mobile-list{
+    position: fixed;
+    height: 100vh;
+    width: 330px;
+    background: var(--main-gradiant);
+    top: 0;
+    right: -350px;
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    justify-content: start;
+    gap: 20px;
+    background: var(--main-gradiant);
+    backdrop-filter: blur(5px);
+    box-shadow: 0 0 2px whitesmoke;
+    transition: .5s .3s;
+}
+header nav .mobile-menu .mobile-list .close{
+    font-size: 30px;
+    color: rgba(255, 255, 255, 0.2);
+    text-shadow: 0 0 2px whitesmoke;
+    transition: 0.3s;
+    cursor: pointer;
+}
+header nav .mobile-menu .mobile-list .close:hover{
+    transform: rotate(360deg);
+}
+header nav .mobile-menu .mobile-list .close:hover i{
+    color: #ac7ee4;
+}
+header nav .mobile-menu .mobile-list p{
+    text-transform: uppercase;
+}
+header nav .mobile-menu .mobile-list .links{
+    width: 95%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    margin-top: 20px;
+}
+header nav .mobile-menu .mobile-list .links>div{
+    
+}
+header nav .mobile-menu .mobile-list .links a{
+    display: flex;
+    align-items: center;
+    color: whitesmoke;
+    border-radius: 15px;
+    box-shadow: 0 0 2px whitesmoke;
+    width: 100%;
+    padding: 10px;
+    text-shadow: 0 0 5px whitesmoke;
+    background: rgba(245, 245, 245, 0.5);
+    text-transform: capitalize;
+    border: 2px solid transparent;
+    transition: 0.3s;
+}
+header nav .mobile-menu .mobile-list .links a:hover{
+    color: #ac7ee4;
+    box-shadow: 0 0 5px #ac7ee4;
+    text-shadow: 0 0 5px #ac7ee4;
+    border: 2px solid #ac7ee4;
+    background-color: transparent;
+}
+header nav .mobile-menu .mobile-list .icons{
+    display: flex;
+    align-items: center;
+    margin-top: 50px;
+    gap: 10px;
+}
+/* mobile-menu end */
+@media (max-width:1187px) {
+.quantum .cards{
+    flex-wrap: wrap;
+    justify-content: center;
+}
+.quantum .cards .card{
+    width: 45%;
+}
+.matrix .matrix-container .hovers {
+    padding: 0px 50px;
+}
+}
+@media (max-width:912px) {
+.quantum .cards{
+    padding: 70px;
+}
+.quantum .cards .card{
+    width: 48%;
+}
+.matrix .matrix-container{
+    flex-direction: column;
+}
+.matrix .matrix-container{
+    gap: 20px;
+    width: 80vw;
+}
+.matrix .matrix-container .C-images{
+    width: 100%;
+}
+.matrix .matrix-container .hovers{
+    width: 130%;
+}
+.connection .connection-contaner{
+    width: 95%;
+}
+.evolution .evo-contanar .card::after{
+    right: 48.4%;
+}
+}
+@media (max-width:889px){
+.quantum .cards .card .card-btn button{
+    margin-top: 20px;
+}
+.evolution .evo-contanar{
+    width: 98%;
+}
+.evolution .evo-contanar .card{
+    width: 47%;
+}
+.connection .connection-contaner form {
+    gap: 30px;
+    padding: 10px;
+}
+header{
+    width: 100%;
+    position: sticky;
+    top: 0px;
+    padding: 0px;
+}
+header nav{
+    margin: 0;
+    width: 100%;
+}
+header nav ul{
+    display: none;
+}
+header nav .mobile-menu{
+    display: block;
+}
+section> h2{
+    font-size: 70px;
+}
+.headding p{
+    width: 60%;
+}
+}
+@media (max-width:780px){
+.A-BG{
+
+}
+.quantum> h2, .matrix> h2, .evolution> h2, section> h2{
+        font-size: 50px;
+    }
+.connection .connection-contaner .info h2{
+        font-size: 40px;
+    }
+
+.matrix .matrix-container{
+    padding: 0;
+}
+.quantum .cards{
+    padding:  0 30px;
+}
+section> h2{
+    font-size: 70px;
+}
+.headding p{
+    width: 80%;
+}
+.headding{
+    padding-top:40px ;
+}
+.matrix .matrix-container .hovers{
+    width: 110%;
+}
+}
+@media (max-width:540px) {
+.A-BG {
+    height: 100%;
+}
+section> h2{
+    font-size: 50px;
+}
+.headding p{
+    width: 90%;
+}
+.headding .cards{
+    flex-wrap: wrap;
+    justify-content: center;
+}
+.headding .buttons{
+    gap:30px;
+}
+.headding .buttons button{
+    padding: 14px 10px;
+}
+.quantum> h2{
+    font-size:43px ;
+}
+.quantum .cards .card {
+    width: 80%;
+}
+.matrix .matrix-container .hovers{
+    width: 120%;
+}
+.evolution .evo-contanar .card{
+    align-self:flex-end ;
+    width: 95%;
+}
+.evolution .evo-contanar::before {
+    left: 2%;
+}
+.evolution .evo-contanar .card::after {
+    right: 96%;
+}
+.connection .connection-contaner{
+    gap: 20px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+.connection .connection-contaner form {
+    width: 90%;
+}
+.connection .connection-contaner .info{
+    width: 90%;
+}
+footer .copy-right{
+    text-align: center;
+    width: 80%;
+}
+.quantum> h2, .matrix> h2, .evolution> h2, section> h2{
+    font-size: 38px;
+}
+section> h2{
+    font-size: 40px;
+}
+.quantum> h2{
+    font-size: 33px;
+}
+.quantum .cards {
+    padding: 0;
+}
+.matrix .matrix-container {
+    width: 97%;
+}
+.headding .buttons button{
+    font-size: 16px;
+}
+body{
+    overflow-x: hidden;
+}
+}
+@media (max-width:375px) {
+    section> h2{
+        font-size: 35px;
+    }
+    .headding .buttons button {
+        font-size: 20px;
+    }
+    .quantum> h2{
+        width: 29px;
+    }
+    .quantum> h2, .matrix> h2, .evolution> h2, section> h2{
+        font-size: 33px;
+    }
+}
+/* responsive end */
